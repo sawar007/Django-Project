@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect
 from django.contrib import messages
 from django.contrib.auth.models import *
 from contacts.models import Contact
+from django.contrib.auth.decorators import login_required
 
 def register(request):
     if request.method == 'POST':
@@ -67,6 +68,7 @@ def logout(request):
         messages.success(request,'You are now logout')
         return redirect('index')
 
+@login_required(login_url='login')
 def dashboard(request):
     user_contact = Contact.objects.order_by('-contact_date').filter(user_id = request.user.id)
     context = {
